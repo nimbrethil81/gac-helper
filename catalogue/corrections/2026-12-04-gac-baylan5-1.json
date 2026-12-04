@@ -1,0 +1,106 @@
+{
+  "schema": 2,
+  "contract": "gac-catalogue-change-set:v1",
+  "issue": "https://github.com/nimbrethil81/gac-helper/issues/232",
+  "baseline": {
+    "commit": "56b61b821cdd7becc26c61fe86b6afccd65ff261",
+    "catalogueVersion": 40,
+    "checksum": "sha256:af7748582dfd56004ec8f70246e31562cb968e3bd2dd4e4c9d7a83ff139522f2"
+  },
+  "corrections": [
+    {
+      "id": "CR-2026-12-04-232-P01",
+      "status": "PENDING_OWNER_APPROVAL",
+      "disposition": "AMEND",
+      "title": "Add SLKR S/63 planning estimate to 5v5 Baylan Skoll",
+      "rationale": "GAC-BAYLAN5-1 Option A: append the existing generic SLKR counter identity after the existing JML and JABBA rows. 63 is the owner-approved planning estimate, not a measured aggregate. The change makes no claim that the reported 61-banner result is verified and does not establish a Dark Side Vision Rey requirement.",
+      "approval": null,
+      "provenance": {
+        "evidence": [
+          {
+            "url": "https://github.com/nimbrethil81/gac-helper/issues/232",
+            "publisher": "Owner issue #232",
+            "publishedOrObservedAt": "2026-12-04",
+            "accessedAt": "2026-12-04",
+            "supports": "Owner-approved scope, S/63 planning estimate and stated evidence limitations only; not independent battle evidence or a measured banner result."
+          }
+        ],
+        "conditions": "5v5 Baylan Skoll defence. Use the existing generic SLKR identity, whose required core is SUPREME_LEADER_KYLO_REN and whose other slots are flexible. Full squad; exact attacking and defending membership, datacrons and battle conditions are unknown.",
+        "confidence": "Low for matchup performance: owner-reported assessment and accepted planning estimate only; no independently verified battle sample or aggregate is available.",
+        "limitations": "63 is not measured. The previously reported 61-banner SLKR result has no independently recovered source URL and is not treated as verified. The exact lineups and datacrons are unknown. A Dark Side Vision Rey requirement is unverified. No win rate or banner average is claimed."
+      },
+      "affectedReferences": [
+        {
+          "file": "matchups/5v5.json",
+          "stableKey": {
+            "mode": "5v5",
+            "defence": "Baylan Skoll"
+          },
+          "effect": "Append SLKR S/63/undersize 0 with no notes after the unchanged JML A/61 and JABBA S/62 rows."
+        }
+      ],
+      "runtimeImpact": {
+        "5v5": "Add one SLKR S/63 full-squad counter row for Baylan Skoll.",
+        "3v3": "none",
+        "FLEET": "none",
+        "counters": "Expose SLKR using the existing generic identity and required SUPREME_LEADER_KYLO_REN core; other squad slots remain flexible.",
+        "roundAvailability": "Existing roster availability and shared-unit allocation semantics apply to the generic SLKR identity; no allocation behavior changes.",
+        "scoring": "none; 63 is a matchup planning estimate, with no scoring constants or arithmetic changes.",
+        "strategicReserve": "none; reserve policy is unchanged."
+      },
+      "expectedPayloadPaths": [
+        "payload[\"counters\"][\"5v5\"][\"Baylan Skoll\"][2]"
+      ],
+      "changes": [
+        {
+          "file": "matchups/5v5.json",
+          "operation": "AMEND",
+          "stableKey": {
+            "mode": "5v5",
+            "defence": "Baylan Skoll"
+          },
+          "before": {
+            "defence": "Baylan Skoll",
+            "counters": [
+              {
+                "counterId": "JML",
+                "tier": "A",
+                "bannerScore": 61,
+                "undersize": 0
+              },
+              {
+                "counterId": "JABBA",
+                "tier": "S",
+                "bannerScore": 62,
+                "undersize": 0
+              }
+            ]
+          },
+          "after": {
+            "defence": "Baylan Skoll",
+            "counters": [
+              {
+                "counterId": "JML",
+                "tier": "A",
+                "bannerScore": 61,
+                "undersize": 0
+              },
+              {
+                "counterId": "JABBA",
+                "tier": "S",
+                "bannerScore": 62,
+                "undersize": 0
+              },
+              {
+                "counterId": "SLKR",
+                "tier": "S",
+                "bannerScore": 63,
+                "undersize": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
