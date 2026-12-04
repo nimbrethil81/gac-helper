@@ -6,6 +6,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const {readSource, compileSource, auditSource, applyCorrections, readCorrections} = require('../scripts/catalogue-source-lib');
 const {sourceAtCommit} = require('../scripts/catalogue-release-lib');
+const {expected5v5AfterBaylanSlkr} = require('./catalogue-v41-delta');
 const root = path.join(__dirname, '..');
 const payload = compileSource(readSource(path.join(root, 'catalogue/source')).source);
 const defence = 'Pirate King Hondo Ohnaka';
@@ -29,7 +30,7 @@ test('approved exact Hondo counter is A/56 non-provisional; only declared source
     assert.deepEqual(applyCorrections(before,document.corrections), sourceAtCommit(root,'f8d4cc8627eec8494247cff327810d5cca9f32cc').source);
     const old=auditSource(before,{historical:true}).payload;
     const noNotes=v=>JSON.parse(JSON.stringify(v,(k,x)=>k==='notes'?undefined:x));
-    assert.deepEqual(noNotes({...payload.counters['5v5'],Geonosians:payload.counters['5v5'].Geonosians.slice(0,-2)}),noNotes(old.counters['5v5']));
+    assert.deepEqual(noNotes({...payload.counters['5v5'],Geonosians:payload.counters['5v5'].Geonosians.slice(0,-2)}),noNotes(expected5v5AfterBaylanSlkr(old.counters['5v5'])));
     assert.deepEqual(noNotes(payload.counters.FLEET),noNotes(old.counters.FLEET));
     assert.deepEqual(payload.counterDefinitions.CERE,old.counterDefinitions.CERE);
     const rows=payload.counters['3v3'][defence];

@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const { readSource, compileSource, readCorrections, applyCorrections, auditSource, isApplied } = require('../scripts/catalogue-source-lib');
 const { sourceAtCommit } = require('../scripts/catalogue-release-lib');
 const { diffPayloads } = require('../scripts/catalogue-audit-lib');
+const { expected5v5AfterBaylanSlkr } = require('./catalogue-v41-delta');
 const root = path.join(__dirname, '..');
 const depa = 'Depa Billaba / Jedi Knight Revan / Bastila Shan';
 const oldDefence = 'Darth Revan / Darth Malgus / Bastila Shan (Fallen)';
@@ -53,7 +54,7 @@ test('#158/#159 remain reproducible historical decisions; #167 and #171 apply th
     assert.equal(payload.counters['3v3'][depa], undefined);
     assert.equal(payload.defenceCompositions['3v3'][depa], undefined);
     assert.deepEqual(payload.counters['3v3']['Satele Shan'], before.counters['3v3']['Satele Shan']);
-    assert.deepEqual(noNotes({...payload.counters['5v5'], Geonosians: payload.counters['5v5'].Geonosians.slice(0, -2)}), noNotes(before.counters['5v5']));
+    assert.deepEqual(noNotes({...payload.counters['5v5'], Geonosians: payload.counters['5v5'].Geonosians.slice(0, -2)}), noNotes(expected5v5AfterBaylanSlkr(before.counters['5v5'])));
     assert.deepEqual(noNotes(payload.counters.FLEET), noNotes(before.counters.FLEET));
     assert.deepEqual(payload.defenceTeams, before.defenceTeams, 'generic ANY/HIGH JMK threat and other threat rows stay unchanged');
     assert.equal(Object.hasOwn(payload.counters['3v3'], jmkCatGk), false);
