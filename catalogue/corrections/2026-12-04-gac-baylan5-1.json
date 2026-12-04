@@ -3,18 +3,22 @@
   "contract": "gac-catalogue-change-set:v1",
   "issue": "https://github.com/nimbrethil81/gac-helper/issues/232",
   "baseline": {
-    "commit": "56b61b821cdd7becc26c61fe86b6afccd65ff261",
+    "commit": "12e9f4607935cb8d3c21898dae91cd3475e73d5c",
     "catalogueVersion": 40,
     "checksum": "sha256:af7748582dfd56004ec8f70246e31562cb968e3bd2dd4e4c9d7a83ff139522f2"
   },
   "corrections": [
     {
       "id": "CR-2026-12-04-232-P01",
-      "status": "PENDING_OWNER_APPROVAL",
+      "status": "APPROVED",
       "disposition": "AMEND",
       "title": "Add SLKR S/63 planning estimate to 5v5 Baylan Skoll",
       "rationale": "GAC-BAYLAN5-1 Option A: append the existing generic SLKR counter identity after the existing JML and JABBA rows. 63 is the owner-approved planning estimate, not a measured aggregate. The change makes no claim that the reported 61-banner result is verified and does not establish a Dark Side Vision Rey requirement.",
-      "approval": null,
+      "approval": {
+        "reference": "https://github.com/nimbrethil81/gac-helper/issues/232#issuecomment-7406266114",
+        "decidedAt": "2026-12-04T08:41:25Z",
+        "contentChecksum": "sha256:2c9a99eb7d6a183b582c575a6c4815fbf0ccf5b592cca9f9d9b224ded9a938ba"
+      },
       "provenance": {
         "evidence": [
           {

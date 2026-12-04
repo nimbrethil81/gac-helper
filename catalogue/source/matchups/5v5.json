@@ -30,7 +30,8 @@
       "defence": "Baylan Skoll",
       "counters": [
         { "counterId": "JML", "tier": "A", "bannerScore": 61, "undersize": 0 },
-        { "counterId": "JABBA", "tier": "S", "bannerScore": 62, "undersize": 0 }
+        { "counterId": "JABBA", "tier": "S", "bannerScore": 62, "undersize": 0 },
+        { "counterId": "SLKR", "tier": "S", "bannerScore": 63, "undersize": 0 }
       ]
     },
     {
