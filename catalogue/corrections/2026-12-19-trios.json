@@ -1,0 +1,308 @@
+{
+  "schema": 2,
+  "contract": "gac-catalogue-change-set:v1",
+  "issue": "https://github.com/nimbrethil81/gac-helper/issues/236",
+  "baseline": {
+    "commit": "cbdb3a58f492592f27a88d9f3fbe6aa83e5f8fbc",
+    "catalogueVersion": 41,
+    "checksum": "sha256:60298087c321a372c483c4d38ee346c745a37a9956589b69d484a16aa1c9e32b"
+  },
+  "corrections": [
+    {
+      "id": "CR-2026-12-19-01-P01",
+      "status": "PENDING_OWNER_APPROVAL",
+      "disposition": "ADD",
+      "title": "Add both approved exact 3v3 trios",
+      "rationale": "Require all attackers for roster and shared-unit checks. Use successful-clear estimates and distinguish datacron-sensitive reliability.",
+      "approval": null,
+      "provenance": {
+        "evidence": [
+          {
+            "url": "https://ahnaldt101.com/swgoh/counters/rey",
+            "publisher": "AhnaldT101 / HotUtils",
+            "publishedOrObservedAt": "2026-12-19",
+            "accessedAt": "2026-12-19",
+            "supports": "Stranger trio 96% of 32,879 vs Rey leads, 56 per win. Stranger leads vs Rey/Ben/JTR 91% of 8,003. Kyber 98% with Starkiller DC vs 89% without."
+          },
+          {
+            "url": "https://ahnaldt101.com/swgoh/counters/the-stranger",
+            "publisher": "AhnaldT101 / HotUtils",
+            "publishedOrObservedAt": "2026-12-19",
+            "accessedAt": "2026-12-19",
+            "supports": "Satele trio 69% of 47,932 vs Stranger leads, 56 per win. Satele leads vs Hate-Fueled Maul and Starkiller 64% of 43,486."
+          },
+          {
+            "url": "https://gacfilmroom.com/counters/the-stranger/",
+            "publisher": "GAC Film Room",
+            "publishedOrObservedAt": "2026-12-19",
+            "accessedAt": "2026-12-19",
+            "supports": "Five of six Satele trio wins Sep-Nov, 55.8 per win."
+          }
+        ],
+        "conditions": "Season 85 3v3 first attempts for HotUtils. Mixed datacrons and upgrades.",
+        "confidence": "Medium for exact pairings. Large overlapping samples support A and B respectively.",
+        "limitations": "Exact joint population rates unavailable. Film Room is one account. Datacrons rotate."
+      },
+      "affectedReferences": [
+        {
+          "file": "counters.json",
+          "stableKey": {
+            "id": "STRANGER_MAUL_HF_SK"
+          },
+          "effect": "Add required trio"
+        },
+        {
+          "file": "matchups/3v3.json",
+          "stableKey": {
+            "mode": "3v3",
+            "defence": "Rey (GL)"
+          },
+          "effect": "Append one scored full clear"
+        },
+        {
+          "file": "counters.json",
+          "stableKey": {
+            "id": "SATELE_BASTILA_JKR"
+          },
+          "effect": "Add required trio"
+        },
+        {
+          "file": "matchups/3v3.json",
+          "stableKey": {
+            "mode": "3v3",
+            "defence": "The Stranger"
+          },
+          "effect": "Append one scored full clear"
+        }
+      ],
+      "runtimeImpact": {
+        "3v3": "Rey A/56 and Stranger B/56 additions",
+        "5v5": "none",
+        "FLEET": "none",
+        "counters": "Two distinct trios",
+        "roundAvailability": "Require all three units and respect shared allocations",
+        "scoring": "56 per clear, no undersize bonus",
+        "strategicReserve": "No new reserve flags"
+      },
+      "expectedPayloadPaths": [
+        "payload[\"counterDefinitions\"][\"SATELE_BASTILA_JKR\"]",
+        "payload[\"counterDefinitions\"][\"STRANGER_MAUL_HF_SK\"]",
+        "payload[\"counters\"][\"3v3\"][\"Rey (GL)\"][7]",
+        "payload[\"counters\"][\"3v3\"][\"The Stranger\"][3]"
+      ],
+      "changes": [
+        {
+          "file": "counters.json",
+          "operation": "ADD",
+          "stableKey": {
+            "id": "STRANGER_MAUL_HF_SK"
+          },
+          "before": "ABSENT",
+          "after": {
+            "id": "STRANGER_MAUL_HF_SK",
+            "name": "The Stranger / Maul (Hate-Fueled) / Starkiller",
+            "required": [
+              "THE_STRANGER",
+              "MAUL_HATE_FUELED",
+              "STARKILLER"
+            ],
+            "recommended": []
+          }
+        },
+        {
+          "file": "matchups/3v3.json",
+          "operation": "AMEND",
+          "stableKey": {
+            "mode": "3v3",
+            "defence": "Rey (GL)"
+          },
+          "before": {
+            "defence": "Rey (GL)",
+            "counters": [
+              {
+                "counterId": "STARKILLER",
+                "tier": "S",
+                "bannerScore": 53,
+                "undersize": 0
+              },
+              {
+                "counterId": "CERE",
+                "tier": "S",
+                "bannerScore": 53,
+                "undersize": 0
+              },
+              {
+                "counterId": "LEIA",
+                "tier": "S",
+                "bannerScore": 57,
+                "undersize": 0
+              },
+              {
+                "counterId": "CERE_SK",
+                "tier": "S",
+                "bannerScore": 53,
+                "undersize": 0
+              },
+              {
+                "counterId": "SLKR",
+                "tier": "S",
+                "bannerScore": 52,
+                "undersize": 0
+              },
+              {
+                "counterId": "JML",
+                "tier": "A",
+                "bannerScore": 52,
+                "undersize": 0
+              },
+              {
+                "counterId": "ADMIRAL_RADDUS",
+                "tier": "C",
+                "bannerScore": 48,
+                "undersize": 0,
+                "notes": "Cleanup only"
+              }
+            ]
+          },
+          "after": {
+            "defence": "Rey (GL)",
+            "counters": [
+              {
+                "counterId": "STARKILLER",
+                "tier": "S",
+                "bannerScore": 53,
+                "undersize": 0
+              },
+              {
+                "counterId": "CERE",
+                "tier": "S",
+                "bannerScore": 53,
+                "undersize": 0
+              },
+              {
+                "counterId": "LEIA",
+                "tier": "S",
+                "bannerScore": 57,
+                "undersize": 0
+              },
+              {
+                "counterId": "CERE_SK",
+                "tier": "S",
+                "bannerScore": 53,
+                "undersize": 0
+              },
+              {
+                "counterId": "SLKR",
+                "tier": "S",
+                "bannerScore": 52,
+                "undersize": 0
+              },
+              {
+                "counterId": "JML",
+                "tier": "A",
+                "bannerScore": 52,
+                "undersize": 0
+              },
+              {
+                "counterId": "ADMIRAL_RADDUS",
+                "tier": "C",
+                "bannerScore": 48,
+                "undersize": 0,
+                "notes": "Cleanup only"
+              },
+              {
+                "counterId": "STRANGER_MAUL_HF_SK",
+                "tier": "A",
+                "bannerScore": 56,
+                "undersize": 0
+              }
+            ]
+          }
+        },
+        {
+          "file": "counters.json",
+          "operation": "ADD",
+          "stableKey": {
+            "id": "SATELE_BASTILA_JKR"
+          },
+          "before": "ABSENT",
+          "after": {
+            "id": "SATELE_BASTILA_JKR",
+            "name": "Satele Shan / Bastila Shan / Jedi Knight Revan",
+            "required": [
+              "SATELE_SHAN",
+              "BASTILA_SHAN",
+              "JEDI_KNIGHT_REVAN"
+            ],
+            "recommended": []
+          }
+        },
+        {
+          "file": "matchups/3v3.json",
+          "operation": "AMEND",
+          "stableKey": {
+            "mode": "3v3",
+            "defence": "The Stranger"
+          },
+          "before": {
+            "defence": "The Stranger",
+            "counters": [
+              {
+                "counterId": "SEE",
+                "tier": "C",
+                "bannerScore": 50,
+                "undersize": 0,
+                "notes": "Avoid SEE / Wat / Savage against Stranger / Maul (Hate-Fueled) / Starkiller."
+              },
+              {
+                "counterId": "BANE",
+                "tier": "C",
+                "bannerScore": 48,
+                "undersize": 1,
+                "notes": "Use Bane with one non-summoned Sith; leave the third slot empty. SEE + Bane is a separate counter."
+              },
+              {
+                "counterId": "SEE_BANE",
+                "tier": "S",
+                "bannerScore": 53,
+                "undersize": 1
+              }
+            ]
+          },
+          "after": {
+            "defence": "The Stranger",
+            "counters": [
+              {
+                "counterId": "SEE",
+                "tier": "C",
+                "bannerScore": 50,
+                "undersize": 0,
+                "notes": "Avoid SEE / Wat / Savage against Stranger / Maul (Hate-Fueled) / Starkiller."
+              },
+              {
+                "counterId": "BANE",
+                "tier": "C",
+                "bannerScore": 48,
+                "undersize": 1,
+                "notes": "Use Bane with one non-summoned Sith; leave the third slot empty. SEE + Bane is a separate counter."
+              },
+              {
+                "counterId": "SEE_BANE",
+                "tier": "S",
+                "bannerScore": 53,
+                "undersize": 1
+              },
+              {
+                "counterId": "SATELE_BASTILA_JKR",
+                "tier": "B",
+                "bannerScore": 56,
+                "undersize": 0,
+                "notes": "Prefer against Maul (Hate-Fueled). Check the opposing Starkiller datacron."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
