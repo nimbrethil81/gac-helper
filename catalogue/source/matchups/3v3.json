@@ -249,6 +249,7 @@
     {
       "defence": "Jedi Knight Luke Skywalker",
       "counters": [
+        { "counterId": "SEE", "tier": "S", "bannerScore": 54, "undersize": 0, "lineup": "FIXED" },
         { "counterId": "PALPATINE_MARA_STARKILLER", "tier": "A", "bannerScore": 55, "undersize": 0, "notes": "Only for JKL / Shaak Ti / Grand Master Yoda." },
         { "counterId": "GAS_FIVES_REX", "tier": "A", "bannerScore": 54, "undersize": 0, "notes": "Only for JKL / Shaak Ti / Grand Master Yoda." },
         { "counterId": "DARTH_REVAN_BSF_MALAK", "tier": "A", "bannerScore": 54, "undersize": 0, "notes": "Only for JKL / Shaak Ti / Grand Master Yoda." }
@@ -420,6 +421,12 @@
         { "counterId": "SLKR", "tier": "S", "bannerScore": 52, "undersize": 0 },
         { "counterId": "JML", "tier": "A", "bannerScore": 52, "undersize": 0 },
         { "counterId": "ADMIRAL_RADDUS", "tier": "C", "bannerScore": 48, "undersize": 0, "notes": "Cleanup only" }
+      ]
+    },
+    {
+      "defence": "Rotta the Hutt",
+      "counters": [
+        { "counterId": "LV_APPO", "tier": "A", "bannerScore": 54, "undersize": 0, "lineup": "FIXED" }
       ]
     },
     {

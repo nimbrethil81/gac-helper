@@ -64,9 +64,23 @@ So no undeclared edit can land during migration.
 
 The Sheet was the migration authority and remains a frozen rollback baseline. Since the v3.6 cutover, `catalogue/source/` on `main` is the authoring authority; the Sheet and Apps Script `action=data` are not review inputs and must not be queried or edited for catalogue maintenance.
 
+## Routine authoring
+
+For agreed additions, amendments and retirements within the current data model, edit Git source directly. The owner's instruction can specify the changes or accept an existing recommendation. No issue, correction file, approval comment or independent review is required by this procedure. Respect repository protections and explicit task limits.
+
+1. Start from current main and check the release record. Reconcile existing identities, exact members, shared references and pending work. Reuse agreed gameplay decisions. Resolve mechanical conflicts yourself. Escalate material ambiguity, scoring-rule changes or unsupported behaviour.
+2. Edit only the relevant source rows. Follow the scoring and Notes guidance below. Compare compiled output with the baseline, including shared definitions and other modes. Resolve unexpected changes before proceeding.
+3. Run `npm run catalogue:release` once for changed content, then `npm run catalogue:release -- --check`, `npm run catalogue:compile -- --gate release --base-ref origin/main`, `npm run check` and `npm test`. Verify one version increment for changed content. Do not publish a no-op.
+4. Open one PR summarising the agreed changes, evidence or rationale, limitations and checks. Review the diff and CI. If main advances, refresh and repeat affected checks. Merge when authorised and required checks pass.
+5. When LIVE is authorised, check the release includes only authorised changes, follow the Pages procedure below and verify the deployed commit, version and checksum. Report the result and any unresolved limitations.
+
+The fortnightly report format applies to scheduled research. Routine edits can use the agreed conversation and PR directly.
+
 ## Applying an approved counter change set
 
-Schema 1 is retained only so the migration corrections remain reproducible. New proposals use correction schema 2 (`gac-catalogue-change-set:v1`). The contract reuses the correction list and source compiler; it is not another catalogue or publisher.
+The following correction and Catalogue Direct procedures are retained for existing runs and historical reproducibility. Their approval requirements apply only to those routes. Do not start them for routine edits.
+
+Schema 1 is retained only so the migration corrections remain reproducible. Proposals on this route use correction schema 2 (`gac-catalogue-change-set:v1`). The contract reuses the correction list and source compiler; it is not another catalogue or publisher.
 
 Each document records the proposal issue/PR and an exact baseline `{commit, catalogueVersion, checksum}`. Each proposal records its stable ID, disposition, rationale, evidence and limitations; affected references; expected 5v5, 3v3 and FLEET/Counters/Round/scoring/strategic-reserve impact; and every expected compiled payload path. Every source change has a file, stable row key, operation, and exact endpoints: Add is `before: "ABSENT"`, Retire is `after: "REMOVE"`, and Amend contains both complete rows. Array order is data and must be present exactly in those rows.
 

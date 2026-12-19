@@ -39,7 +39,7 @@ When roadmap work ships, remove it from ROADMAP and describe the resulting behav
 2. Make and validate the scoped changes.
 3. Commit and push the branch.
 4. Open a pull request targeting `main`. Once the scoped work is validated, open it without asking for permission: the pull request is the owner's review checkpoint. Opening it does not authorise merging or deployment.
-5. The owner reviews and merges the pull request.
+5. The owner reviews and merges by default. For routine catalogue data, follow [routine authoring](docs/CATALOGUE_SOURCE.md#routine-authoring). One task can authorise implementation, merge and LIVE deployment together. Use the authority already given for each step.
 6. An agent must not merge its own pull request unless the owner explicitly instructs it to do so.
 
 Pushing a branch or merging into `main` does **not** deploy the public application. Production deployment is a separate, manually triggered `Deploy Pages Live` GitHub Action. It builds an allow-listed Pages artifact from `main` and deploys that artifact to GitHub Pages. No agent may trigger production deployment unless a task explicitly authorises it.

@@ -48,6 +48,7 @@
     { "id": "LEIA", "name": "Leia Organa (GL)", "required": ["LEIA_ORGANA", "CAPTAIN_DROGAN", "R2_D2"], "recommended": [] },
     { "id": "LEVIATHAN", "name": "Leviathan", "required": ["LEVIATHAN"], "recommended": [] },
     { "id": "LORD_VADER", "name": "Lord Vader", "required": ["LORD_VADER"], "recommended": [] },
+    { "id": "LV_APPO", "name": "Lord Vader / Appo", "required": ["LORD_VADER", "CC_1119_APPO"], "recommended": [] },
     { "id": "LV_APPO_CX2", "name": "Lord Vader / Appo / CX-2", "required": ["LORD_VADER", "CC_1119_APPO", "CX_2"], "recommended": [] },
     { "id": "MALAK", "name": "Malak (solo)", "required": ["DARTH_MALAK"], "recommended": [] },
     { "id": "MALEVOLENCE", "name": "Malevolence", "required": ["MALEVOLENCE"], "recommended": [] },

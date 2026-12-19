@@ -66,7 +66,6 @@ test("#108 Rotta the Hutt 5v5 offers only the full-size SEE counter", () => {
     assert.deepEqual(strip(rows), [{ counterId: "SEE", tier: "B", bannerScore: 60, undersize: 0 }]);
     assert.match(rows[0].notes, /focused datacron/);
     assert.doesNotMatch(rows[0].notes, /Provisional|established win rate/);
-    assert.equal(payload.counters["3v3"]["Rotta the Hutt"], undefined);
     assert.deepEqual(payload.counterDefinitions.SEE.required, ["SITH_ETERNAL_EMPEROR"]);
     assert.deepEqual(payload.defenceCompositions["5v5"]["Rotta the Hutt"],
         ["ROTTA_THE_HUTT", "CAD_BANE", "GREEDO", "MOB_ENFORCER", "GAMORREAN_GUARD"]);
@@ -164,4 +163,19 @@ test("#111 5v5 Finn (Zorii Resistance): Talzin B / 59 with loss warning, Traya k
     assert.deepEqual(strip(payload.counters["3v3"]["Finn (Zorii Resistance)"])[0], { counterId: "MOTHER_TALZIN", tier: "A", bannerScore: 53, undersize: 0 });
     // With only Talzin and Traya owned, the engine now prefers Traya.
     assert.equal(planFor("Finn (Zorii Resistance)", ["MOTHER_TALZIN", "DARTH_TRAYA", "DARTH_NIHILUS"], []), "TRAYA");
+});
+
+test("#170 fixed 3v3 attacks have exact membership and no additional undersize bonus", () => {
+    for (const [defence, units, id, members, tier] of [
+        ["Rotta the Hutt", ["ROTTA_THE_HUTT", "GAMORREAN_GUARD", "BOBA_FETT"], "LV_APPO", ["LORD_VADER", "CC_1119_APPO"], "A"],
+        ["Jedi Knight Luke Skywalker", ["JEDI_KNIGHT_LUKE_SKYWALKER", "SHAAK_TI", "GRANDMASTER_YODA"], "SEE", ["SITH_ETERNAL_EMPEROR"], "S"]
+    ]) {
+        assert.deepEqual(payload.defenceCompositions["3v3"][defence], units);
+        const definition = payload.counterDefinitions[id];
+        assert.deepEqual(definition.required, members);
+        assert.deepEqual(definition.recommended, []);
+        assert.deepEqual(payload.counters["3v3"][defence].filter(row => row.counterId === id), [
+            { counterId: id, counter: definition.name, tier, bannerScore: 54, undersize: 0, lineup: "FIXED", notes: "" }
+        ]);
+    }
 });

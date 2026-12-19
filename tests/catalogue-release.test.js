@@ -45,12 +45,13 @@ const git = (cwd, ...args) => execFileSync("git", args, { cwd, env: GIT_ENV, enc
 
 // A throwaway repository holding the app shell, the committed catalogue source
 // and non-public material that must never reach the artifact.
-function fixtureRepo(t) {
+function fixtureRepo(t, initialSource) {
   const dir = tempDir(t);
   git(dir, "init", "-q", "-b", "main");
   git(dir, "config", "commit.gpgsign", "false");
   for (const file of PAGES_APP_FILES) fs.copyFileSync(path.join(ROOT, file), path.join(dir, file));
   fs.cpSync(path.join(ROOT, "catalogue", "source"), path.join(dir, "catalogue", "source"), { recursive: true });
+  if (initialSource) writeSource(path.join(dir, "catalogue", "source"), initialSource);
   fs.mkdirSync(path.join(dir, "docs"));
   fs.writeFileSync(path.join(dir, "docs", "SPEC.md"), "internal\n");
   fs.writeFileSync(path.join(dir, "README.md"), "readme\n");
@@ -571,8 +572,10 @@ test("the committed catalogue builds a passing release artifact", (t) => {
 
 test("fixed releases build with an independent contract and legacy rollback remains reproducible", (t) => {
   const { fixtureSource, defence } = require("./fixed-matchup-fixture.js");
-  const repo = fixtureRepo(t);
+  // v41 predates the first fixed attacks. Keep the rollback target genuinely v1.
+  const repo = fixtureRepo(t, sourceAtCommit(ROOT, "39b5d0696a389f4593884643f670290d5a3f6abe").source);
   const legacy = repo.build(t);
+  assert.equal(legacy.pointer.contract, "gac-catalogue-release:v1");
   writeSource(repo.sourceDir, fixtureSource());
   repo.release();
   repo.commit("synthetic fixed lineups");
