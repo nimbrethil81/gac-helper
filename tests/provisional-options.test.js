@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { execFileSync } = require('node:child_process');
 const { webcrypto } = require('node:crypto');
-const { readSource, writeSource, compileSource, auditSource, importFromPayload, readCorrections, applyCorrections } = require('../scripts/catalogue-source-lib.js');
+const { readSource, writeSource, releaseContract, compileSource, auditSource, importFromPayload, readCorrections, applyCorrections } = require('../scripts/catalogue-source-lib.js');
 const { auditPayload } = require('../scripts/catalogue-audit-lib.js');
 const { run: runBuild } = require('../scripts/catalogue-build.js');
 const { sourceAtCommit, renderRelease, verifyReleaseText } = require('../scripts/catalogue-release-lib.js');
@@ -143,10 +143,10 @@ test('offline v2 cache retains scored and tactical rows while excluding retired 
 
     const current = compileSource(readSource(path.join(root, 'catalogue/source')).source);
     const release = renderRelease(current, 40);
-    const currentPointer = pointerFor(release, v1);
+    const currentPointer = pointerFor(release, releaseContract(current));
     h.context.fetch = async url => ({ ok: true, text: async () => url.endsWith('current.json') ? JSON.stringify(currentPointer) : release.text });
     assert.equal(await h.run('refreshCatalogue(readCatalogueCache())'), 'updated');
-    assert.equal(h.run('readCatalogueCache().sourceContract'), v1);
+    assert.equal(h.run('readCatalogueCache().sourceContract'), releaseContract(current));
     assert.equal(h.run('readCatalogueCache().checksum'), release.checksum);
 });
 

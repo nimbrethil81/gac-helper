@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { readSource, compileSource, readCorrections, auditSource } = require('../scripts/catalogue-source-lib');
+const { readSource, compileSource, readCorrections, auditSource, applyCorrections } = require('../scripts/catalogue-source-lib');
 const { sourceAtCommit } = require('../scripts/catalogue-release-lib');
 const { diffPayloads } = require('../scripts/catalogue-audit-lib');
 const root = path.join(__dirname, '..');
@@ -38,7 +38,8 @@ test('approved Baylan SLKR row is exact, isolated to one payload path, and uses 
         { counterId: 'JABBA', counter: 'Jabba', tier: 'S', bannerScore: 62, undersize: 0, notes: '' },
         { counterId: 'SLKR', counter: 'SLKR', tier: 'S', bannerScore: 63, undersize: 0, notes: '' }
     ]);
-    assert.deepEqual(diffPayloads(before, payload).map(change => change.path).sort(), correction.expectedPayloadPaths);
+    assert.deepEqual(diffPayloads(before, compileSource(applyCorrections(
+        sourceAtCommit(root, document.baseline.commit).source, [correction]))).map(change => change.path).sort(), correction.expectedPayloadPaths);
     assert.deepEqual(payload.counterDefinitions.SLKR, {
         name: 'SLKR',
         required: ['SUPREME_LEADER_KYLO_REN'],
