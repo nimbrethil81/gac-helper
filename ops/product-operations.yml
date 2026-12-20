@@ -6,6 +6,10 @@ product:
   repository: nimbrethil81/gac-helper
 
 capabilities:
+  ux_accessibility:
+    enabled: true
+  architecture_scalability:
+    enabled: true
   code_complexity:
     enabled: true
   project_health:
