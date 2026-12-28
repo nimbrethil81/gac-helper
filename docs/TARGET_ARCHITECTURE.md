@@ -156,6 +156,16 @@ Standing rules:
 
 The former cross-repository `LIVE_REPO_PAT` deployment path is no longer required by active architecture.
 
+### Hosted settings verification
+
+Use the deployed revisions and read-only settings views. Record the review date, revisions and observed controls. Keep credential values out of review evidence.
+
+1. **Render Comlink.** In the Render dashboard, identify the running service type and deployed source revision or image digest. Verify the public hostname and effective inbound rules. Compare the exact build's release OpenAPI specification or routes and middleware with the deployed gateway rules to identify which routes are exposed and which require authentication. Check whether authentication is configured and enforced for those routes without displaying credential values. [Render inbound IP rules](https://render.com/docs/inbound-ip-rules) · [Comlink setup](https://github.com/swgoh-utils/swgoh-comlink/wiki/Getting-Started)
+2. **Apps Script.** In **Deploy → Manage deployments**, match the active web-app deployment to the URL used by the PWA. Record its version, **Who has access** and **Execute as**. Inspect that version's caller checks, upstream request authentication and request limits, including whether it still serves the legacy catalogue. Confirm the executing account's URL Fetch quota. If callers can invoke the proxy anonymously, they can still consume its quota and trigger game API requests even when Comlink authenticates the proxy. [Apps Script deployments](https://developers.google.com/apps-script/concepts/deployments) · [Apps Script quotas](https://developers.google.com/apps-script/guides/services/quotas)
+3. **GitHub.** In repository **Settings**, verify visibility, who can write and the effective branch protection or rulesets for `main`. In **Pages**, verify the source is GitHub Actions. In **Environments**, check the `github-pages` deployment restrictions. In **Actions → General**, verify default workflow token permissions and fork PR approval settings. Compare these with the permissions and triggers in [CI](../.github/workflows/ci.yml) and [Deploy Pages Live](../.github/workflows/deploy-pages-live.yml).
+
+The repository's Apps Script validates that the normalized ally code has nine digits and fixes the upstream route to `/player`. Its source has no caller authentication, per-caller throttling or Comlink authentication headers. Comlink publishes optional request authentication, but deployment access, route exposure and effective authentication require hosted evidence. If any setting or deployed revision is unavailable, record it as unverified. If direct unauthenticated access is confirmed, agree the minimal control with the owner and validate roster import before releasing a coordinated change.
+
 ## 5. Current catalogue architecture principles
 
 The following principles from v0.5 remain accepted and continue to guide catalogue design even while the database-backed programme is parked:

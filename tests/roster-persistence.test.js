@@ -6,6 +6,8 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
 const NOW = "2026-10-23T12:00:00.000Z";
+const MALFORMED_ALLY_CODE = `123 "quoted" <sample> & 'suffix'`;
+const ESCAPED_ALLY_CODE = "123 &quot;quoted&quot; &lt;sample&gt; &amp; &#39;suffix&#39;";
 const savedRoster = {
     schema: 2,
     savedAt: "2026-10-22T10:00:00.000Z",
@@ -366,6 +368,7 @@ test("failed, mismatched and malformed sync responses leave the roster and Undo 
         pending => pending.respond(response("bad list")),
         pending => pending.respond(response(["EXT_REY", {}])),
         pending => pending.respond(response(["EXT_REY"], { allyCode: OTHER })),
+        pending => pending.respond(response(["EXT_REY"], { allyCode: MALFORMED_ALLY_CODE })),
         pending => pending.respond(response(["UNKNOWN"]))
     ];
     for (const fail of failures) {
@@ -404,14 +407,49 @@ test("quota errors preserve disk, memory and Undo for both refresh paths and loc
     }
 });
 
-test("cached development requires matching provenance, and ally input safely renders malformed storage", () => {
+test("cached development requires matching account provenance", () => {
     const h = harness({ rosterData: JSON.stringify({
-        ...enrichedRoster, allyCode: '"><img src=x>', development: initialDevelopment
+        ...enrichedRoster, allyCode: OTHER, development: initialDevelopment
     }) });
     assert.equal(h.run("rosterDevelopment"), null);
-    const card = h.run("renderRosterImportCard()");
-    assert.match(card, /value="&quot;&gt;&lt;img src=x&gt;"/);
-    assert.doesNotMatch(card, /<img/);
+});
+
+test("first-run and populated rosters render saved and typed ally codes as one input value", async t => {
+    for (const [name, owned, buttonLabel] of [
+        ["first-run", [], "Import roster"],
+        ["populated", savedRoster.owned, "Refresh roster"]
+    ]) {
+        await t.test(name, async () => {
+            const record = { ...savedRoster, source: owned.length ? savedRoster.source : "manual", owned };
+            const h = harness({ rosterData: JSON.stringify(record) });
+            const assertInput = expected => {
+                const card = h.run("renderRosterImportCard()");
+                assert.ok(card.includes(buttonLabel));
+                assert.deepEqual(card.match(/<\/?[a-z][^>]*>/gi)?.map(tag => tag.match(/^<\/?[a-z-]+/i)[0]),
+                    owned.length
+                        ? ["<div", "<div", "</div", "<input", "<button", "</button", "</div"]
+                        : ["<div", "<div", "</div", "<div", "</div", "<input", "<button", "</button", "</div"]);
+                assert.match(card, /^\s*<input\s+type="text"\s+inputmode="numeric"\s+class="roster-ally-input"\s+placeholder="123456789"\s+value="[^"]*"\s+oninput="allyCodeDraft = this\.value"\s*>/m);
+                assert.equal(card.match(/\bvalue="([^"]*)"/)?.[1], expected);
+            };
+
+            assertInput(ACCOUNT);
+
+            const saved = JSON.stringify({ ...record, allyCode: MALFORMED_ALLY_CODE });
+            h.values.set("rosterData", saved);
+            h.run("loadRoster()");
+            assertInput(ESCAPED_ALLY_CODE);
+            await h.run("importFromAllyCode()");
+            assert.match(h.run("rosterMessage.text"), /ally code is 9 digits/);
+            assert.equal(h.values.get("rosterData"), saved);
+
+            h.run(`allyCodeDraft = ${JSON.stringify(OTHER)}`);
+            assertInput(OTHER);
+            h.values.set("rosterData", JSON.stringify(record));
+            h.run(`loadRoster(); allyCodeDraft = ${JSON.stringify(MALFORMED_ALLY_CODE)}`);
+            assertInput(ESCAPED_ALLY_CODE);
+        });
+    }
 });
 
 test("a pending response cannot overwrite another tab's saved account", async () => {
