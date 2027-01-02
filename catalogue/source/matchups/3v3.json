@@ -249,9 +249,9 @@
     {
       "defence": "Jedi Knight Luke Skywalker",
       "counters": [
-        { "counterId": "SEE", "tier": "S", "bannerScore": 54, "undersize": 0, "lineup": "FIXED" },
+        { "counterId": "SEE", "tier": "S", "bannerScore": 57, "undersize": 0, "lineup": "FIXED" },
         { "counterId": "PALPATINE_MARA_STARKILLER", "tier": "A", "bannerScore": 55, "undersize": 0, "notes": "Only for JKL / Shaak Ti / Grand Master Yoda." },
-        { "counterId": "GAS_FIVES_REX", "tier": "A", "bannerScore": 54, "undersize": 0, "notes": "Only for JKL / Shaak Ti / Grand Master Yoda." },
+        { "counterId": "GAS_FIVES_REX", "tier": "B", "bannerScore": 53, "undersize": 0, "notes": "Only for JKL / Shaak Ti / Grand Master Yoda." },
         { "counterId": "DARTH_REVAN_BSF_MALAK", "tier": "A", "bannerScore": 54, "undersize": 0, "notes": "Only for JKL / Shaak Ti / Grand Master Yoda." }
       ]
     },
@@ -420,13 +420,15 @@
         { "counterId": "CERE_SK", "tier": "S", "bannerScore": 53, "undersize": 0 },
         { "counterId": "SLKR", "tier": "S", "bannerScore": 52, "undersize": 0 },
         { "counterId": "JML", "tier": "A", "bannerScore": 52, "undersize": 0 },
-        { "counterId": "ADMIRAL_RADDUS", "tier": "C", "bannerScore": 48, "undersize": 0, "notes": "Cleanup only" }
+        { "counterId": "ADMIRAL_RADDUS", "tier": "C", "bannerScore": 48, "undersize": 0, "notes": "Cleanup only" },
+        { "counterId": "STRANGER_MAUL_HF_SK", "tier": "A", "bannerScore": 56, "undersize": 0 }
       ]
     },
     {
       "defence": "Rotta the Hutt",
       "counters": [
-        { "counterId": "LV_APPO", "tier": "A", "bannerScore": 54, "undersize": 0, "lineup": "FIXED" }
+        { "counterId": "LV_APPO", "tier": "A", "bannerScore": 56, "undersize": 0, "lineup": "FIXED" },
+        { "counterId": "LV_APPO_CX2", "tier": "S", "bannerScore": 56, "undersize": 0 }
       ]
     },
     {
@@ -475,7 +477,8 @@
       "counters": [
         { "counterId": "SEE", "tier": "C", "bannerScore": 50, "undersize": 0, "notes": "Avoid SEE / Wat / Savage against Stranger / Maul (Hate-Fueled) / Starkiller." },
         { "counterId": "BANE", "tier": "C", "bannerScore": 48, "undersize": 1, "notes": "Use Bane with one non-summoned Sith; leave the third slot empty. SEE + Bane is a separate counter." },
-        { "counterId": "SEE_BANE", "tier": "S", "bannerScore": 53, "undersize": 1 }
+        { "counterId": "SEE_BANE", "tier": "S", "bannerScore": 53, "undersize": 1 },
+        { "counterId": "SATELE_BASTILA_JKR", "tier": "B", "bannerScore": 56, "undersize": 0, "notes": "Prefer against Maul (Hate-Fueled). Check the opposing Starkiller datacron." }
       ]
     },
     {

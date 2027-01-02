@@ -36,7 +36,7 @@ function harness() {
     return { run: expression => vm.runInContext(expression, context) };
 }
 
-function planFor(defence, ownedCharacters, usedTeams, otherDefence = "") {
+function planFor(defence, ownedCharacters, usedTeams, otherDefence = "", mode = "5v5") {
     const h = harness();
     const config = [
         { territory: "FRONT_TOP", type: "SQUAD", teamCount: 1 },
@@ -50,7 +50,7 @@ function planFor(defence, ownedCharacters, usedTeams, otherDefence = "") {
         characterDefinitions = ${JSON.stringify(payload.characterDefinitions)};
         defenceTeams = ${JSON.stringify(payload.defenceTeams)};
         defenceCompositions = ${JSON.stringify(payload.defenceCompositions)};
-        board = createRoundBoard("KYBER", "5v5", ${JSON.stringify(config)}, "opponent", "round", "now");
+        board = createRoundBoard("KYBER", ${JSON.stringify(mode)}, ${JSON.stringify(config)}, "opponent", "round", "now");
         board.teams.find(t => t.territory === "FRONT_BOTTOM").name = ${JSON.stringify(defence)};
         board.teams.find(t => t.territory === "FRONT_TOP").name = ${JSON.stringify(otherDefence)};
         ownedCharacters = ${JSON.stringify(ownedCharacters)};
@@ -165,17 +165,49 @@ test("#111 5v5 Finn (Zorii Resistance): Talzin B / 59 with loss warning, Traya k
     assert.equal(planFor("Finn (Zorii Resistance)", ["MOTHER_TALZIN", "DARTH_TRAYA", "DARTH_NIHILUS"], []), "TRAYA");
 });
 
-test("#170 fixed 3v3 attacks have exact membership and no additional undersize bonus", () => {
-    for (const [defence, units, id, members, tier] of [
-        ["Rotta the Hutt", ["ROTTA_THE_HUTT", "GAMORREAN_GUARD", "BOBA_FETT"], "LV_APPO", ["LORD_VADER", "CC_1119_APPO"], "A"],
-        ["Jedi Knight Luke Skywalker", ["JEDI_KNIGHT_LUKE_SKYWALKER", "SHAAK_TI", "GRANDMASTER_YODA"], "SEE", ["SITH_ETERNAL_EMPEROR"], "S"]
+test("#170 / #236 fixed 3v3 attacks keep exact membership and the approved estimates", () => {
+    for (const [defence, units, id, members, tier, bannerScore] of [
+        ["Rotta the Hutt", ["ROTTA_THE_HUTT", "GAMORREAN_GUARD", "BOBA_FETT"], "LV_APPO", ["LORD_VADER", "CC_1119_APPO"], "A", 56],
+        ["Jedi Knight Luke Skywalker", ["JEDI_KNIGHT_LUKE_SKYWALKER", "SHAAK_TI", "GRANDMASTER_YODA"], "SEE", ["SITH_ETERNAL_EMPEROR"], "S", 57]
     ]) {
         assert.deepEqual(payload.defenceCompositions["3v3"][defence], units);
         const definition = payload.counterDefinitions[id];
         assert.deepEqual(definition.required, members);
         assert.deepEqual(definition.recommended, []);
         assert.deepEqual(payload.counters["3v3"][defence].filter(row => row.counterId === id), [
-            { counterId: id, counter: definition.name, tier, bannerScore: 54, undersize: 0, lineup: "FIXED", notes: "" }
+            { counterId: id, counter: definition.name, tier, bannerScore, undersize: 0, lineup: "FIXED", notes: "" }
         ]);
     }
+});
+
+test("#236 3v3 uses the eligible full trio and respects shared-unit spending", () => {
+    const options = [
+        ["Rotta the Hutt", "LV_APPO_CX2", ["LORD_VADER", "CC_1119_APPO", "CX_2"], "LV_APPO", "S", ""],
+        ["Rey (GL)", "STRANGER_MAUL_HF_SK", ["THE_STRANGER", "MAUL_HATE_FUELED", "STARKILLER"], "STARKILLER", "A", ""],
+        ["The Stranger", "SATELE_BASTILA_JKR", ["SATELE_SHAN", "BASTILA_SHAN", "JEDI_KNIGHT_REVAN"], "JKR", "B",
+            "Prefer against Maul (Hate-Fueled). Check the opposing Starkiller datacron."]
+    ];
+    for (const [defence, id, required, shared, tier, notes] of options) {
+        const definition = payload.counterDefinitions[id];
+        assert.deepEqual(definition.required, required);
+        assert.deepEqual(definition.recommended, []);
+        assert.equal(definition.strategicReserve, undefined);
+        assert.deepEqual(payload.counters["3v3"][defence].filter(row => row.counterId === id), [
+            { counterId: id, counter: definition.name, tier, bannerScore: 56, undersize: 0, notes }
+        ]);
+        assert.equal(planFor(defence, required, [], "", "3v3"), id);
+        assert.notEqual(planFor(defence, required.slice(0, 2), [], "", "3v3"), id);
+        assert.equal(planFor(defence, required, [shared], "", "3v3"), null);
+    }
+    assert.equal(planFor("Rotta the Hutt", ["LORD_VADER", "CC_1119_APPO"], [], "", "3v3"), "LV_APPO");
+});
+
+test("#236 keeps GAS / Fives / Rex scoped to the exact existing Luke defence", () => {
+    const [row] = payload.counters["3v3"]["Jedi Knight Luke Skywalker"].filter(c => c.counterId === "GAS_FIVES_REX");
+    assert.deepEqual(row, {
+        counterId: "GAS_FIVES_REX", counter: "GAS / Fives / Rex", tier: "B", bannerScore: 53,
+        undersize: 0, notes: "Only for JKL / Shaak Ti / Grand Master Yoda."
+    });
+    assert.equal(planFor("Jedi Knight Luke Skywalker", ["GENERAL_SKYWALKER", "CT_5555_FIVES", "CT_7567_REX"], [], "", "3v3"),
+        "GAS_FIVES_REX");
 });
